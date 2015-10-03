@@ -40,6 +40,7 @@ filter - here you can specify min and max price of gift - float value
 **Response**
 
 numberOfPages
+
 -------------------------------------------------------
 
 **After**
