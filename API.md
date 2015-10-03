@@ -69,6 +69,7 @@ and **finaly** you can rate items by calling rateItem:
 {'task': 'rateItem', "data":{"itemId": "391093044791", "rating": 5, "userId": user_id}}
 
 **Parameters**
+
 itemId - id of item, you can get it from items list
 
 rating - int from in range [-5;5]
