@@ -22,7 +22,56 @@ _optional:_
 alreadyGifted - specify which items has been already gifted (list of strings)
 
 
-As a result you will get response with userId, you should remember it.
+As a result you will get userId, you should remember it.
 
 ---------------------------------------------------
 
+**Then** you should make a list of predictions to this user by calling makeList:
+
+{'task': 'makeList', "data":{"filter": {'minPrice':10, 'maxPrice':100}, "userId": user_id}}
+
+**PARAMETERS:**
+
+userId - id of user
+filter - here you can specify min and max price of gift - float value
+
+
+**Response**
+
+numberOfPages
+-------------------------------------------------------
+
+**After**
+
+You can call _getSuggestions_ in order to get list of recommendations (100 items per page):
+
+{'task': 'getSuggestions', "data":{"page":1, "userId": user_id}}
+
+**PARAMETERS**
+
+page - number of page you need
+
+userId - id of User
+
+You will ger error message, if page out of range or illegal userID
+
+**Response**
+
+you will get list of items data->items
+
+and number of pages in suggestions list (be carefull, this number can varay (both increase and decrease while you rate items)) data->numberOfPages
+
+--------------------------------------------------
+and **finaly** you can rate items by calling rateItem:
+
+{'task': 'rateItem', "data":{"itemId": "391093044791", "rating": 5, "userId": user_id}}
+
+**Parameters**
+itemId - id of item, you can get it from items list
+
+rating - int from in range [-5;5]
+
+userIf - id of user
+
+**Response**
+number of pages 
