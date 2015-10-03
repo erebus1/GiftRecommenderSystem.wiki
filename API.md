@@ -21,8 +21,8 @@ _optional:_
 
 alreadyGifted - specify which items has been already gifted (list of strings)
 
-
-As a result you will get userId, you should remember it.
+**Response**
+userId, you should remember it.
 
 ---------------------------------------------------
 
